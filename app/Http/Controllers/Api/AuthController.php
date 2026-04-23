@@ -12,7 +12,7 @@ class AuthController extends Controller
 {
     use ApiResponse;
 
-   public function register(Request $req)
+  public function register(Request $req)
 {
     $req->validate([
         'name' => 'required',
@@ -23,8 +23,8 @@ class AuthController extends Controller
     $user = User::create([
         'name' => $req->name,
         'email' => $req->email,
-        'password' => $req->password,
-        'role_id' => 3 // 🔥 important
+        'password' => Hash::make($req->password),
+        'role_id' => 3
     ]);
 
     return response()->json([

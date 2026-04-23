@@ -16,6 +16,7 @@ return new class extends Migration
     $table->foreignId('category_id');
     $table->string('title');
     $table->text('description');
+    
     $table->decimal('price', 10,2)->default(0);
     $table->string('level'); // beginner, intermediate
     $table->string('language')->default('English');

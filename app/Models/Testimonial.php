@@ -13,4 +13,6 @@ class Testimonial extends Model
         'rating',
         'image',
     ];
+
+    
 }
